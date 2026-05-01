@@ -96,16 +96,16 @@ export const AgregarSubcategorias = () => {
 
     
     return (
-        <div className="flex items-center w-[79%] h-full justify-center mq980:w-full">
+        <div className="flex items-center w-[79%] h-full justify-center mq980:w-full font-molengo text-marron">
         <div className="flex flex-col items-start justify-center" >
         <h1 className="flex flex-col items-start font-bold text-2xl mb-2 mt-4">Nueva subcategoría</h1>
             <form className="" onSubmit={handleSubmit}>
-                <div className="border border-grismedio rounded-md p-4 shadow-md w-[500px] mb-4 mq980:w-full">
+                <div className="border border-marron rounded-md p-4 shadow-md w-[500px] mb-4 mq980:w-full">
                     <div className="flex flex-row items-center justify-between">
                         <h2 className="text-sm mb-2 ">Categoría a la que pertenece</h2>
-                            <p className="text-rojo flex justify-center text-[14px]">{inputError.categoriaId.error}</p> 
+                            <p className="text-celesteoscuro flex justify-center text-[14px]">{inputError.categoriaId.error}</p> 
                     </div>
-                        <label className="border-grismedio border rounded-md py-1 flex items-center w-[205px]">
+                        <label className="border-marron border rounded-md py-1 flex items-center w-[205px]">
                             <select className='text-sm focus:outline-none w-[200px] px-2' 
                                     name="categoriaId"
                                     value={input.categoriaId}
@@ -120,9 +120,9 @@ export const AgregarSubcategorias = () => {
                         </label> 
                     <div className="flex flex-row items-center justify-between">
                         <h2 className="text-sm my-2">Nombre</h2>
-                            <p className="text-rojo flex justify-center text-[14px]">{inputError.nombre.error}</p> 
+                            <p className="text-celesteoscuro flex justify-center text-[14px]">{inputError.nombre.error}</p> 
                     </div>
-                        <label className="border-grismedio border rounded-md py-1">
+                        <label className="border-marron border rounded-md py-1">
                             <input 
                                 value={input.nombre}  
                                 onChange={handleChange}
@@ -132,7 +132,7 @@ export const AgregarSubcategorias = () => {
                         </label> 
                 </div>  
                 <div className="flex flex-col justify-center items-end my-2">
-                    <button className="bg-rojo text-white rounded-md text-sm py-1 px-2 mb-6">
+                    <button className="bg-celesteoscuro text-white rounded-md text-sm py-1 px-2 mb-6">
                         Crear subcategoria
                     </button>
                 </div>

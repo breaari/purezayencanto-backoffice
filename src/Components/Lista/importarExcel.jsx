@@ -63,11 +63,11 @@ export const ImportarExcel = () => {
   return (
     <div className='flex flex-row justify-between mq980:items-start items-center m-2 mq980:flex-col'>
         <div className=''>
-            <button onClick={exportProducts} className='mq980:my-1 mq980:w-[100px] bg-gray-400 text-white text-sm py-1 px-2 rounded-sm font-semibold hover:scale-95'>Exportar xls</button>
+            <button onClick={exportProducts} className='mq980:my-1 mq980:w-[100px] bg-celesteoscuro text-white text-sm py-1 px-2 rounded-md font-semibold hover:scale-95'>Exportar xls</button>
         </div>
         <div className='mq980:flex mq980:flex-col'>
             <input type="file" accept=".xlsx, .xls" onChange={handleFileChange} className='text-sm mq980:my-1'/>
-            <button onClick={handleImportClick} className=' mq980:my-1 mq980:w-[100px] ml-2 mq980:ml-0 bg-gray-400 text-white text-sm py-1 px-2 rounded-sm font-semibold hover:scale-95'>Importar</button>
+            <button onClick={handleImportClick} className=' mq980:my-1 mq980:w-[100px] ml-2 mq980:ml-0 bg-celesteoscuro text-white text-sm py-1 px-2 rounded-md font-semibold hover:scale-95'>Importar</button>
             {message && <p className='text-sm'>{message}</p>}
         </div>
       <ToastContainer

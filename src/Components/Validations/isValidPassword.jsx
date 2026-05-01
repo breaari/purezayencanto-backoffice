@@ -17,10 +17,10 @@ export const isValidPassword = (password) => {
             return { valid: false, error: 'La contraseña debe contener al menos un caracter especial' };
         }
 
-        const consecutiveNumbers = /012|123|234|345|456|567|678|789/;
-        if (consecutiveNumbers.test(password)) {
-            return { valid: false, error: 'La contraseña no puede contener números en escalera o consecuentes' };
-        }
+        // const consecutiveNumbers = /012|123|234|345|456|567|678|789/;
+        // if (consecutiveNumbers.test(password)) {
+        //     return { valid: false, error: 'La contraseña no puede contener números en escalera o consecuentes' };
+        // }
         
         return { valid: true };
     } catch (error) {

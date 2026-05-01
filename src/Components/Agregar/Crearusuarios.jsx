@@ -131,16 +131,16 @@ export const Crearusuarios = () => {
       };
 
     return (
-        <div className="flex items-center w-[79%] h-full justify-center mq980:w-full">
+        <div className="flex items-center w-[79%] h-full justify-center mq980:w-full text-marron font-molengo">
         <div className="mt-[74px] flex flex-col items-start justify-center" >
         <h1 className="flex flex-col items-start font-bold text-2xl mb-2 mt-4">Nuevo usuario</h1>
             <form className="" onSubmit={handleSubmit}>
-                <div className="border border-grismedio rounded-md p-4 shadow-md w-[500px] mb-4 mq980:w-full">
+                <div className="border border-marron rounded-md p-4 shadow-md w-[500px] mb-4 mq980:w-full">
                         <div className="flex flex-row items-center justify-between">
                             <h2 className="text-sm my-2">Nombre</h2>
-                            <p className="text-rojo flex justify-center text-[14px]">{inputError.usuario.error}</p>
+                            <p className="text-celesteoscuro flex justify-center text-[14px]">{inputError.usuario.error}</p>
                         </div>
-                            <label className="border-grismedio border rounded-md py-1">
+                            <label className="border-marron border rounded-md py-1">
                                 <input 
                                     value={input.usuario}  
                                     onChange={handleChange}
@@ -151,9 +151,9 @@ export const Crearusuarios = () => {
  
                         <div className="flex flex-row items-center justify-between">
                             <h2 className="text-sm my-2">Email</h2>
-                            <p className="text-rojo flex justify-center text-[14px]">{inputError.email.error}</p>
+                            <p className="text-celesteoscuro flex justify-center text-[14px]">{inputError.email.error}</p>
                         </div>
-                            <label className="border-grismedio border rounded-md py-1">
+                            <label className="border-marron border rounded-md py-1">
                                 <input 
                                     value={input.email}  
                                     onChange={handleChange}
@@ -164,9 +164,9 @@ export const Crearusuarios = () => {
                
                         <div className="flex flex-row items-center justify-between">
                             <h2 className="text-sm my-2">Contraseña</h2>
-                            <p className="text-rojo flex justify-center text-[14px]">{inputError.password.error}</p>
+                            <p className="text-celesteoscuro flex justify-center text-[14px]">{inputError.password.error}</p>
                         </div>
-                            <label className="border-grismedio border rounded-md py-1 flex flex-row justify-between">
+                            <label className="border-marron border rounded-md py-1 flex flex-row justify-between">
                                 <input
                                     value={input.password}  
                                     onChange={handleChange}
@@ -180,9 +180,9 @@ export const Crearusuarios = () => {
                             </label> 
                         <div className="flex flex-row items-center justify-between">
                             <h2 className="text-sm my-2">Confirmar contraseña</h2>
-                            <p className="text-rojo flex justify-center text-[14px] mb-2">{inputError.passwordConfirm.error}</p>
+                            <p className="text-celesteoscuro flex justify-center text-[14px] mb-2">{inputError.passwordConfirm.error}</p>
                         </div>
-                <label className="border-grismedio border rounded-md py-1 flex flex-row justify-between">
+                <label className="border-marron border rounded-md py-1 flex flex-row justify-between">
                     <input
                         value={input.passwordConfirm}  
                         onChange={handleChange}
@@ -200,7 +200,7 @@ export const Crearusuarios = () => {
                 </label>
             </div>
             <div className="flex flex-col justify-center items-end my-2">
-            <button className="bg-rojo text-white rounded-md text-sm py-1 px-2 mb-6">
+            <button className="bg-celesteoscuro text-white rounded-md text-sm py-1 px-2 mb-6">
                 Registrar
             </button>
             </div>

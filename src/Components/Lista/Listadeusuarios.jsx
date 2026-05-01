@@ -98,10 +98,10 @@ export const Listadeusuarios = () => {
 
 
     return (
-        <div className="w-[79%] mt-20 p-6 mq980:w-full"> 
+        <div className="w-[79%] mt-20 p-6 mq980:w-full font-molengo text-marron"> 
             <div className="flex flex-row justify-between ">
                 <h1 className="font-bold text-2xl">Usuarios</h1>
-                <div className="flex flex-row bg-rojo text-white text-[14px] items-center font-semibold px-2 py-1 rounded-md">
+                <div className="flex flex-row bg-celesteoscuro text-white text-[14px] items-center font-semibold px-2 py-1 rounded-md">
                     <IoMdAddCircleOutline />
                     <button className="ml-1" onClick={() => goTo('/admin/listadeusuarios/crearusuarios')}>Crear usuario</button>
                 </div>
@@ -110,33 +110,65 @@ export const Listadeusuarios = () => {
                 <SearchUsuarios query={query} setQuery={setQuery} handleSearch={handleSearch}  tipo={tipo} setTipo={setTipo} handleResetFilter={handleResetFilter}/>
             </div>
             <div>
-                <table className="w-full bg-white text-left">
+                {/* <table className="w-full bg-white text-left">
                     <thead>
                         <tr>
-                            <th className="py-2 border-b border-gray-200 w-[25%] mq980:hidden">Nombre</th>
-                            <th className="py-2 border-b border-gray-200 w-[25%] mq980:w-[33%]">Email</th>
-                            <th className="py-2 border-b border-gray-200 w-[25%] mq980:w-[33%]">Usuario</th>
-                            <th className="py-2 border-b border-gray-200 w-[25%] mq980:w-[33%]">Acciones</th>
+                            <th className="py-2 border-b border-marron w-[25%] mq980:hidden">Nombre</th>
+                            <th className="py-2 border-b border-marron w-[25%] mq980:w-[33%]">Email</th>
+                            <th className="py-2 border-b border-marron w-[25%] mq980:w-[33%]">Usuario</th>
+                            <th className="py-2 border-b border-marron w-[25%] mq980:w-[33%]">Acciones</th>
                         </tr>
                     </thead>
                     <tbody className="text-sm">
                         {usuarios.map((usuario) => (
                             <tr key={usuario.id}>
-                                <td className="py-2 border-b border-gray-200 w-[25%] mq980:hidden">{usuario.usuario}</td>
-                                <td className="py-2 border-b border-gray-200 w-[25%] mq980:w-[33%]">{usuario.email}</td>
-                                <td className="py-2 border-b border-gray-200 w-[25%] mq980:w-[33%]">{usuario.tipo}</td>
-                                <td className="py-2 border-b border-gray-200 w-[25%] mq980:w-[33%] flex flex-row">
-                                    <button className="bg-grismedio text-white p-2 rounded mr-2" onClick={() => goTo(`/admin/listadeusuarios/editarusuarios/${usuario.id}`)}>
+                                <td className="py-2 border-b border-marron w-[25%] mq980:hidden">{usuario.usuario}</td>
+                                <td className="py-2 border-b border-marron w-[25%] mq980:w-[33%]">{usuario.email}</td>
+                                <td className="py-2 border-b border-marron w-[25%] mq980:w-[33%]">{usuario.tipo}</td>
+                                <td className="py-2 border-b border-marron w-[25%] mq980:w-[33%] flex flex-row">
+                                    <button className="bg-marron text-white p-2 rounded mr-2" onClick={() => goTo(`/admin/listadeusuarios/editarusuarios/${usuario.id}`)}>
                                         <FaRegEdit />
                                     </button>
-                                    <button className="bg-rojo text-white p-2 rounded" onClick={() => handleDelete(usuario.id)}>
+                                    <button className="bg-celesteoscuro text-white p-2 rounded" onClick={() => handleDelete(usuario.id)}>
                                         <RiDeleteBin6Fill />
                                     </button>
                                 </td>
                             </tr>
                         ))}
                     </tbody>
-                </table>
+                </table> */}
+
+<div className="w-full bg-white text-left">
+  <div className="flex w-full border-b border-marron py-2">
+    <div className="w-[25%] mq980:hidden">Nombre</div>
+    <div className="w-[25%] mq980:w-[33%]">Email</div>
+    <div className="w-[25%] mq980:w-[33%]">Usuario</div>
+    <div className="w-[25%] mq980:w-[33%]">Acciones</div>
+  </div>
+
+  {usuarios.map((usuario) => (
+    <div key={usuario.id} className="flex items-stretch w-full border-b border-marron py-2">
+      <div className="w-[25%] mq980:hidden">{usuario.usuario}</div>
+      <div className="w-[25%] mq980:w-[33%]">{usuario.email}</div>
+      <div className="w-[25%] mq980:w-[33%]">{usuario.tipo}</div>
+      <div className="w-[25%] mq980:w-[33%] flex">
+        <button
+          className="bg-marron text-white p-2 rounded mr-2"
+          onClick={() => goTo(`/admin/listadeusuarios/editarusuarios/${usuario.id}`)}
+        >
+          <FaRegEdit />
+        </button>
+        <button
+          className="bg-celesteoscuro text-white p-2 rounded"
+          onClick={() => handleDelete(usuario.id)}
+        >
+          <RiDeleteBin6Fill />
+        </button>
+      </div>
+    </div>
+  ))}
+</div>
+
             </div>
             <ToastContainer
                   position="top-right"

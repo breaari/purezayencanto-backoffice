@@ -9,6 +9,9 @@ import { SearchProductos } from "../NavBar/searchProductos";
 import { getSubcategorias } from "../Hooks/getSubcategorias";
 import { getCategorias } from "../Hooks/getCategorias";
 import { ImportarExcel } from "./importarExcel";
+import { jsPDF } from "jspdf";
+import { LuLoader2 } from "react-icons/lu";
+import { FiBold } from "react-icons/fi";
 
 export const Listadeproductos = () => {
     const [productos, setProductos] = useState([]);
@@ -20,6 +23,8 @@ export const Listadeproductos = () => {
     const [selectedStock, setSelectedStock] = useState("");
     const [showFilter, setShowFilter] = useState(false);
     const navigate = useNavigate();
+
+    console.log("productos", productos)
 
     const goTo = (path) => {
         navigate(path);
@@ -248,18 +253,276 @@ const updateProducto = async (productId, newData) => {
         }
     };
 
+    const [isLoading, setIsLoading] = useState(false);
+
+    useEffect(() => {
+        console.log("inslodasda:", isLoading);
+    }, [isLoading]);
+
+    // Aquí estarían las fuentes codificadas en base64
+    const charmRegular = 'data:font/truetype;base64,...'; // Reemplazar con los datos de la fuente
+    const charmBold = 'data:font/truetype;base64,...'; // Reemplazar con los datos de la fuente
+    const molengoRegular = 'data:font/truetype;base64,...'; // Reemplazar con los datos de la fuente
+   
+    // const generarCatalogoPDF = async (productos) => {
+
+    //     setIsLoading(true);
+    //     console.log("acá arrancaaaaaaaaaaaa", isLoading) // Iniciar el estado de carga
+
+    //     if (!Array.isArray(productos)) {
+    //         console.error("Los productos deben ser un array.");
+    //         return; // Detener la ejecución si no es un array
+    //     }
+    
+    //     // Obtener la fecha actual en formato dd-mm-yyyy
+    //     const today = new Date();
+    //     const formattedDate = `${today.getDate().toString().padStart(2, '0')}/${(today.getMonth() + 1).toString().padStart(2, '0')}`;
+    
+    //     const doc = new jsPDF();
+
+    //     // Asegúrate de cargar las fuentes 'Charm' y 'Molengo' antes de usarlas
+    //     doc.addFileToVFS('Charm-Regular.ttf', charmRegular); // Agrega la fuente como base64
+    //     doc.addFileToVFS('Charm-Bold.ttf', charmBold);
+    //     doc.addFont('Charm-Regular.ttf', 'Charm', 'normal');
+    //     doc.addFont('Charm-Bold.ttf', 'Charm', 'bold');
+
+    //     doc.addFileToVFS('Molengo-Regular.ttf', molengoRegular); // Agrega la fuente como base64
+    //     doc.addFont('Molengo-Regular.ttf', 'Molengo', 'normal');
+
+    //     // Configurar el tamaño de la fuente y el color marrón para el título
+    //     doc.setFontSize(24);
+    //     doc.setFont("Charm", "bold");
+    //     doc.setTextColor(128, 64, 0); // Color marrón en formato RGB
+
+    //     // Agregar el título con la fecha al lado
+    //     doc.text(`Pureza & Encanto ${formattedDate}`, 10, 15);
+
+    //     doc.setFontSize(10);
+    //     doc.setFont("molengo", "bold");
+    //     doc.setTextColor(128, 64, 0); 
+    
+    //     const pageWidth = doc.internal.pageSize.width;  // Ancho total de la página
+    //     const margin = 10;  // Márgenes
+    //     const imgWidth = (pageWidth - margin * 5) / 4;  // Ancho de cada imagen (25% del ancho de la página, considerando margen entre productos)
+    //     const imgHeight = imgWidth;  // Altura igual al ancho para hacer la imagen cuadrada
+    //     const productSpacing = 10;  // Espacio entre productos
+    
+    //     let yOffset = 20;  // Mover un poco hacia abajo para no pisar el título y la fecha
+    //     console.log("y acá??", isLoading) // Iniciar el estado de carga
+    
+    //     const addProductToPDF = async (producto, xOffset) => {
+    //         try {
+    //             // Verificar si la imagen es válida y formatearla
+    //             const imagenUrl = producto.imagen ? `https://back.purezayencanto.com.ar/${producto.imagen.split(',')[0]}` : '';
+    //             if (imagenUrl) {
+    //                 await doc.addImage(imagenUrl, "JPEG", xOffset, yOffset, imgWidth, imgHeight);
+    //             } else {
+    //                 console.error("Imagen no disponible para el producto:", producto.name);
+    //                 doc.text("Imagen no disponible", xOffset, yOffset);
+    //             }
+    
+    //             // Verificar y formatear el precio
+    //             const precioVenta = parseFloat(producto.precioventa);
+    //             if (isNaN(precioVenta)) {
+    //                 console.error("Precio de venta no válido para el producto:", producto.name);
+    //             }
+    
+    //             // doc.setFontSize(10);  // Reducir el tamaño del texto del nombre
+    //             // doc.setFont("helvetica", "bold");
+    
+    //             // Ajustar el nombre del producto para que no se desborde
+    //             const nameText = producto.name || "Nombre no disponible";
+    //             const nameLines = doc.splitTextToSize(nameText, imgWidth); // Ajusta el texto al ancho de la columna
+    
+    //             doc.text(nameLines, xOffset, yOffset + imgHeight + 5);  // Ajuste del nombre debajo de la imagen
+    
+    //             // Ajustar el precio debajo del nombre
+    //             const precioText = `$${precioVenta.toFixed(2)}`;
+    //             doc.setFontSize(10);  // Reducir tamaño del precio
+    //             doc.setFont("molengo", "normal");
+    //             doc.text(precioText, xOffset, yOffset + imgHeight + 5 + (nameLines.length * 5)); // Ajuste de la posición del precio según el nombre
+    
+    //         } catch (error) {
+    //             console.error("Error al procesar la imagen o producto:", error);
+    //         }
+    //     };
+    
+    //     // Recorrer todos los productos y agregarlos al PDF, cuatro productos por fila
+    //     for (let i = 0; i < productos.length; i++) {
+    //         const producto = productos[i];
+    
+    //         // Calcular la posición X para los cuatro productos por fila (25% de ancho por cada producto)
+    //         const xOffset = margin + (i % 4) * (imgWidth + productSpacing);
+    
+    //         await addProductToPDF(producto, xOffset);
+    
+    //         // Si ya hemos colocado cuatro productos, mover a la siguiente línea
+    //         if (i % 4 === 3) {
+    //             yOffset += imgHeight + 30;  // Ajustar el salto de línea (puedes cambiar este valor si es necesario)
+    //         }
+    
+    //         // Verificar si es necesario agregar una nueva página
+    //         if (yOffset > 270) {
+    //             doc.addPage();
+    //             yOffset = 20;
+    //         }
+    //     }
+    
+    //     // Guardar el PDF con el nombre de archivo deseado que incluye la fecha
+    //     doc.save(`Pureza&Encanto-${formattedDate}.pdf`);
+
+    //     setIsLoading(false); // Terminar el estado de carga
+    //     console.log("acá terminaaaaaa", isLoading)
+    // };
+  
+    const ordenarProductos = (productos) => {
+        return productos.sort((a, b) => {
+            // Comparar categorías, tratando los casos vacíos
+            if (a.categoriaId !== b.categoriaId) {
+                if (!a.categoriaId) return 1; // Si a.categoriaId está vacío, colócalo al final
+                if (!b.categoriaId) return -1; // Si b.categoriaId está vacío, colócalo al final
+                return a.categoriaId.localeCompare(b.categoriaId);
+            }
+    
+            // Comparar subcategorías, tratando los casos vacíos
+            if (a.subcategoriaId !== b.subcategoriaId) {
+                if (!a.subcategoriaId) return 1; // Si a.subcategoriaId está vacío, colócalo al final
+                if (!b.subcategoriaId) return -1; // Si b.subcategoriaId está vacío, colócalo al final
+                return a.subcategoriaId.localeCompare(b.subcategoriaId);
+            }
+    
+            return a.name.localeCompare(b.name);
+        });
+    };
+    
+    
+    const generarCatalogoPDF = async (productos) => {
+        setIsLoading(true);
+    
+        if (!Array.isArray(productos)) {
+            console.error("Los productos deben ser un array.");
+            return;
+        }
+    
+        // Ordenar productos
+        const productosOrdenados = ordenarProductos(productos);
+    
+        // Obtener la fecha actual en formato dd-mm-yyyy
+        const today = new Date();
+        const formattedDate = `${today.getDate().toString().padStart(2, '0')}/${(today.getMonth() + 1).toString().padStart(2, '0')}`;
+    
+        const doc = new jsPDF();
+
+        doc.addFileToVFS('Charm-Regular.ttf', charmRegular); // Agrega la fuente como base64
+        doc.addFileToVFS('Charm-Bold.ttf', charmBold);
+        doc.addFont('Charm-Regular.ttf', 'Charm', 'normal');
+        doc.addFont('Charm-Bold.ttf', 'Charm', 'bold');
+
+        doc.addFileToVFS('Molengo-Regular.ttf', molengoRegular); // Agrega la fuente como base64
+        doc.addFont('Molengo-Regular.ttf', 'Molengo', 'normal');
+
+        doc.setFontSize(24);
+        doc.setTextColor(128, 64, 0);
+        doc.setFont("Charm", "bold");
+    
+        // Agregar el título con la fecha al lado
+        doc.text(`Pureza & Encanto ${formattedDate}`, 10, 15);
+    
+        const pageWidth = doc.internal.pageSize.width;
+        const margin = 10;
+        const imgWidth = (pageWidth - margin * 5) / 4;
+        const imgHeight = imgWidth;
+        const productSpacing = 10;
+    
+        let yOffset = 20;
+    
+        const addProductToPDF = async (producto, xOffset) => {
+            try {
+                const imagenUrl = producto.imagen ? `https://back.purezayencanto.com.ar/${producto.imagen.split(',')[0]}` : '';
+                if (imagenUrl) {
+                    await doc.addImage(imagenUrl, "JPEG", xOffset, yOffset, imgWidth, imgHeight);
+                } else {
+                    console.error("Imagen no disponible para el producto:", producto.name);
+                    doc.text("Imagen no disponible", xOffset, yOffset);
+                }
+    
+                const precioVenta = parseFloat(producto.precioventa);
+                if (isNaN(precioVenta)) {
+                    console.error("Precio de venta no válido para el producto:", producto.name);
+                }
+    
+                doc.setFontSize(10);
+                doc.setFont("molengo", "bold");
+    
+                const nameText = producto.name || "Nombre no disponible";
+                const nameLines = doc.splitTextToSize(nameText, imgWidth);
+    
+                doc.text(nameLines, xOffset, yOffset + imgHeight + 5);
+    
+                const precioText = `$${precioVenta.toFixed(2)}`;
+                doc.setFontSize(10);
+                doc.setFont("Molengo", "normal");
+                doc.text(precioText, xOffset, yOffset + imgHeight + 5 + (nameLines.length * 5));
+    
+            } catch (error) {
+                console.error("Error al procesar la imagen o producto:", error);
+            }
+        };
+    
+        for (let i = 0; i < productosOrdenados.length; i++) {
+            const producto = productosOrdenados[i];
+    
+            const xOffset = margin + (i % 4) * (imgWidth + productSpacing);
+    
+            await addProductToPDF(producto, xOffset);
+    
+            if (i % 4 === 3) {
+                yOffset += imgHeight + 30;
+            }
+    
+            if (yOffset > 270) {
+                doc.addPage();
+                yOffset = 20;
+            }
+        }
+    
+        doc.save(`purezayencanto-${formattedDate}.pdf`);
+    
+        setIsLoading(false);
+    };
+    
+    
+
     return (
-        <div className="w-[79%] mq980:w-full mt-20"> 
+        <div className="w-[79%] mq980:w-full mt-20 font-molengo text-marron"> 
             <div className="w-full h-full p-6">
                 <div className="flex flex-row bg-white justify-between">
                     <h1 className="font-bold text-2xl">Productos</h1>
-                    <div className="flex flex-row bg-rojo text-white text-[14px] items-center font-semibold px-2 py-1 rounded-md">
+                    <div className="flex flex-row bg-celesteoscuro text-white text-[14px] items-center font-semibold px-2 py-1 rounded-md">
                         <IoMdAddCircleOutline />
                         <button className="ml-1" onClick={() => goTo('/admin/listadeproductos/agregarproductos')}>Agregar producto</button>
                     </div>
                 </div>
                 <div>
                         <ImportarExcel></ImportarExcel>
+                </div>
+                <div className="flex flex-row items-center space-x-2">
+                <button 
+                    onClick={() => generarCatalogoPDF(productos)} 
+                    className="bg-celesteoscuro font-semibold text-14 text-white py-1 px-2 rounded-md flex items-center hover:scale-95"
+                >
+                    Descargar catálogo
+                   
+                    
+                </button>
+                             {isLoading ? (
+                        <div className="text-black text-xl">
+                            <span className="animate-spin">
+                                <LuLoader2 />
+                            </span>
+                        </div>
+                    ) : null}
+              
                 </div>
                 <div>
                    <SearchProductos  query={query}
@@ -279,23 +542,23 @@ const updateProducto = async (productId, newData) => {
                     /> 
                 </div>
                 <div className="mq980:hidden flex flex-row justify-start font-bold text-lg px-4">
-                    <div className="w-[35%] border-b border-gray-200 py-2">Producto</div>
-                    <div className="w-[15%] border-b border-gray-200 py-2">Stock</div>
-                    <div className="w-[15%] border-b border-gray-200 py-2">Compra</div>
-                    <div className="w-[15%] border-b border-gray-200 py-2">Venta</div>
-                    <div className="w-[15%] border-b border-gray-200 py-2">Promocional</div>
-                    <div className="w-[5%] border-b border-gray-200 py-2"></div>
+                    <div className="w-[35%] border-b border-marron py-2">Producto</div>
+                    <div className="w-[15%] border-b border-marron py-2">Stock</div>
+                    <div className="w-[15%] border-b border-marron py-2">Compra</div>
+                    <div className="w-[15%] border-b border-marron py-2">Venta</div>
+                    <div className="w-[15%] border-b border-marron py-2">Promocional</div>
+                    <div className="w-[5%] border-b border-marron py-2"></div>
                 </div>
               
             <div className="mt-4">
     {productos.map(producto => (
             <div>
-                <div className="hidden mq980:block flex-row p-4 my-4 rounded-sm py-2 border-b border-gray-200 bg-white w-full">
+                <div className="hidden mq980:block flex-row p-4 my-4 rounded-sm py-2 border-b border-marron bg-white w-full">
                 <div className="flex flex-row justify-start h-full w-full">
                     <div className="flex flex-row w-full mb-2">
                         <div className="w-[25%]">
                         <img 
-                            src={producto.imagen ? `https://back.paravosdistribuidora.com.ar/${producto.imagen.split(',')[0]}` : ''} 
+                            src={producto.imagen ? `https://back.purezayencanto.com.ar/${producto.imagen.split(',')[0]}` : ''} 
                             alt={producto.name} 
                             className="w-16 h-16 object-cover"
                         />
@@ -306,8 +569,8 @@ const updateProducto = async (productId, newData) => {
                         </Link>
                         <div className="flex flex-row justify-between">
                             <div className="flex flex-col px-2">
-                                <a className="text-sm font-semibold text-gray-500">Stock</a>
-                                <label className={`${producto.stock.limitado === "0" || producto.stock.limitado === 0 ? 'border-rojo' : ''}  border-grismedio border rounded-md p-1 flex items-center text-sm w-[60px]`}>
+                                <a className="text-sm font-semibold text-marron">Stock</a>
+                                <label className={`${producto.stock.limitado === "0" || producto.stock.limitado === 0 ? 'border-celesteoscuro' : ''}  border-marron border rounded-md p-1 flex items-center text-sm w-[60px]`}>
                                     <input 
                                         min={0}
                                         max={10000000}
@@ -325,13 +588,13 @@ const updateProducto = async (productId, newData) => {
 
                                             handleStockChange(producto.id, newStock);
                                         }} 
-                                        className={`${producto.stock.limitado === "0" || producto.stock.limitado === 0 ? 'text-rojo' : ''} text-sm px-2 w-[50px] focus:outline-none no-spinners`}
+                                        className={`${producto.stock.limitado === "0" || producto.stock.limitado === 0 ? 'text-celesteoscuro' : ''} text-sm px-2 w-[50px] focus:outline-none no-spinners`}
                                     />
                                 </label>
                             </div> 
                             <div className="flex flex-col px-2">
-                                <a className="text-sm font-semibold text-gray-500">Precio compra</a>
-                                <label className="border-grismedio border rounded-md p-1 flex items-center text-sm w-[100px]">$
+                                <a className="text-sm font-semibold text-marron">Precio compra</a>
+                                <label className="border-marron border rounded-md p-1 flex items-center text-sm w-[100px]">$
                                     <input 
                                         min={0}
                                         max={10000000}
@@ -343,7 +606,7 @@ const updateProducto = async (productId, newData) => {
                                 </label>
                             </div>
                             <div className="flex items-end">
-                                <button className="bg-rojo text-white p-1 rounded"
+                                <button className="bg-celesteoscuro text-white p-1 rounded"
                                     onClick={() => handleDelete(producto.id)}
                                 >
                                     <RiDeleteBin6Fill className="text-[18px]"/>
@@ -356,11 +619,11 @@ const updateProducto = async (productId, newData) => {
                     </div>
                 </div>
 
-            <div key={producto.id} className="mq980:hidden flex flex-row p-4 my-4 rounded-md py-2 border-b border-gray-200 bg-white w-full">
+            <div key={producto.id} className="mq980:hidden flex flex-row p-4 my-4 rounded-md py-2 border-b border-marron bg-white w-full">
                 <div className="flex flex-row justify-start h-full w-full">
                     <div className="flex flex-row w-[35%] mb-2">
                         <img 
-                            src={producto.imagen ? `https://back.paravosdistribuidora.com.ar/${producto.imagen.split(',')[0]}` : ''} 
+                            src={producto.imagen ? `https://back.purezayencanto.com.ar/${producto.imagen.split(',')[0]}` : ''} 
                             alt={producto.name} 
                             className="w-16 h-16 object-cover"
                         />
@@ -369,7 +632,7 @@ const updateProducto = async (productId, newData) => {
                         </Link>
                     </div>
                     <div className="w-[15%]">
-                        <label className={`${producto.stock.limitado === "0" || producto.stock.limitado === 0 ? 'border-rojo' : ''}  border-grismedio border rounded-md p-1 flex items-center text-sm w-[100px]`}>
+                        <label className={`${producto.stock.limitado === "0" || producto.stock.limitado === 0 ? 'border-celesteoscuro' : ''}  border-marron border rounded-md p-1 flex items-center text-sm w-[100px]`}>
                             <input 
                                 min={0}
                                 max={10000000}
@@ -387,12 +650,12 @@ const updateProducto = async (productId, newData) => {
 
                                     handleStockChange(producto.id, newStock);
                                 }} 
-                                className={`${producto.stock.limitado === "0" || producto.stock.limitado === 0 ? 'text-rojo' : ''} text-sm px-2 w-[80px] focus:outline-none no-spinners`}
+                                className={`${producto.stock.limitado === "0" || producto.stock.limitado === 0 ? 'text-celesteoscuro' : ''} text-sm px-2 w-[80px] focus:outline-none no-spinners`}
                             />
                         </label>
                     </div>
                     <div className="w-[15%]">
-                        <label className="border-grismedio border rounded-md p-1 flex items-center text-sm w-[100px]">$
+                        <label className="border-marron border rounded-md p-1 flex items-center text-sm w-[100px]">$
                             <input 
                                 min={0}
                                 max={10000000}
@@ -404,7 +667,7 @@ const updateProducto = async (productId, newData) => {
                         </label>
                     </div>
                     <div className="w-[15%]">
-                        <label className="border-grismedio border rounded-md p-1 flex items-center text-sm w-[100px]">$
+                        <label className="border-marron border rounded-md p-1 flex items-center text-sm w-[100px]">$
                             <input
                                 min={0}
                                 max={10000000} 
@@ -416,7 +679,7 @@ const updateProducto = async (productId, newData) => {
                         </label>
                     </div>
                     <div className="w-[15%]">
-                        <label className="border-grismedio border rounded-md p-1 flex items-center text-sm w-[100px]">
+                        <label className="border-marron border rounded-md p-1 flex items-center text-sm w-[100px]">
                             <input 
                                 min={0}
                                 max={10000000}
@@ -428,7 +691,7 @@ const updateProducto = async (productId, newData) => {
                         </label>
                     </div>
                     <div className="w-[5%]">
-                        <button className="bg-rojo text-white p-1 rounded"
+                        <button className="bg-celesteoscuro text-white p-1 rounded"
                             onClick={() => handleDelete(producto.id)}
                         >
                             <RiDeleteBin6Fill className="text-[18px]"/>

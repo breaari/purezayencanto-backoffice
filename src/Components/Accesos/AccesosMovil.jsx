@@ -3,6 +3,7 @@ import { MdOutlineArticle } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
 import { BiCategory } from "react-icons/bi";
 import { IoMenu } from "react-icons/io5";
+import { MdOutlineDiscount } from "react-icons/md";
 
 export const AccesosMovil = () => {
 
@@ -35,55 +36,59 @@ export const AccesosMovil = () => {
      
         <div className="">
             <div>
-                <IoMenu className="text-[30px] text-white" onClick={toggleAccesosOpen}/>
+                <IoMenu className="text-[30px] text-marron" onClick={toggleAccesosOpen}/>
             </div>
             { accesosOpen && (
-            <div className="absolute top-0 left-0 w-full h-screen bg-black bg-opacity-50 z-50 flex flex-col">
-                <div className="bg-black rounded-sm shadow-md w-[60%] min-h-screen p-6">
+            <div className="absolute top-0 left-0 w-full h-screen bg-marron bg-opacity-50 z-50 flex flex-col font-molengo text-marron">
+                <div className="bg-marron rounded-sm shadow-md w-[60%] min-h-screen p-6">
                 <div>
                     <IoMenu className="text-[30px] text-white mb-6" onClick={toggleAccesosOpen}/>
                 </div>
                 <div className="text-white">
-                    <button className="font-semibold italic my-1"
-                            onClick={() => handleToggleSection('productos')}>PRODUCTOS
+                    <button className="font-semibold  my-1"
+                            onClick={() => handleToggleSection('productos')}>Productos
                     </button>
                         { visibleSections.has('productos') && (
                             <div>
                                 <div className="flex flex-row items-center ml-4 px-2 py-1 rounded-md">
                                     <MdOutlineArticle />
-                                    <button className="italic ml-2" onClick={() => goTo('/admin/listadeproductos')}>Lista productos</button>
+                                    <button className=" ml-2" onClick={() => goTo('/admin/listadeproductos')}>Lista productos</button>
                                 </div>
                                 <div className="flex flex-row items-center ml-4 px-2 py-1 rounded-md">
                                     <BiCategory />
-                                    <button className="italic ml-2" onClick={() => goTo('/admin/categorias')}>Categorías</button>
+                                    <button className=" ml-2" onClick={() => goTo('/admin/categorias')}>Categorías</button>
                                 </div>
                             </div>
                         )}
                 </div>
                 <div className="text-white">
-                    <button className="font-semibold italic my-1"
-                        onClick={() => handleToggleSection('usuarios')}>USUARIOS
+                    <button className="font-semibold  my-1"
+                        onClick={() => handleToggleSection('usuarios')}>Usuarios
                     </button>
                         {visibleSections.has('usuarios') && (
                             <div className="flex flex-row items-center ml-4 px-2 py-1 rounded-md">
                                 <MdOutlineArticle />
-                                <button className="italic ml-2" onClick={() => goTo('/admin/listadeusuarios')}>Lista de usuarios</button>
+                                <button className=" ml-2" onClick={() => goTo('/admin/listadeusuarios')}>Lista de usuarios</button>
                             </div>
                         )}
                 </div>
                 <div className="text-white">
-                    <button className="font-semibold italic my-1"
-                        onClick={() => handleToggleSection('ventas')}>VENTAS
+                    <button className="font-semibold  my-1"
+                        onClick={() => handleToggleSection('ventas')}>Ventas
                     </button>
                         {visibleSections.has('ventas') && (
                             <div> 
                              <div className="flex flex-row items-center ml-4 px-2 py-1 rounded-md ">
                              <MdOutlineArticle />
-                             <button className="italic ml-2" onClick={() => goTo('/admin/listadepedidos')}>Lista de pedidos</button>
+                             <button className=" ml-2" onClick={() => goTo('/admin/listadepedidos')}>Lista de pedidos</button>
                             </div>
                             <div className="flex flex-row items-center ml-4 px-2 py-1 rounded-md">
                                 <MdOutlineArticle />
-                                <button className="italic ml-2" onClick={() => goTo('/admin/listadecarritos')}>Lista de carritos</button>
+                                <button className=" ml-2" onClick={() => goTo('/admin/listadecarritos')}>Lista de carritos</button>
+                            </div>
+                            <div className="flex flex-row items-center ml-4 px-2 py-1 rounded-md">
+                                <MdOutlineDiscount />
+                                <button className=" ml-2" onClick={() => goTo('/admin/descuentos')}>Descuentos</button>
                             </div>
                             </div>
                         )}

@@ -108,13 +108,6 @@ export const Agregar = () => {
                 }));
               }
 
-            //   if (name === 'ganancia') {
-            //     const { valid, error } = isValidGanancia(value);
-            //     setInputError((prevInputError) => ({
-            //       ...prevInputError,
-            //       ganancia: { valid, error }
-            //     }));
-            //   }
 
               if (name === 'preciopromo') {
                 const { valid, error } = isValidPreciopromo(value, input.precioventa, input.preciocompra);
@@ -189,19 +182,6 @@ export const Agregar = () => {
             }));
             }
           };
-
-        // useEffect(() => {
-        //     if (input.preciocompra && input.ganancia) {
-        //         const gananciaDecimal = parseFloat(input.ganancia) / 100;
-        //         const nuevoPrecioVenta = gananciaDecimal > 1
-        //             ? (parseFloat(input.preciocompra) * (1 + gananciaDecimal)).toFixed(2)
-        //             : (parseFloat(input.preciocompra) / (1 - gananciaDecimal)).toFixed(2);
-        //         setInput((prevInput) => ({
-        //             ...prevInput,
-        //             precioventa: nuevoPrecioVenta
-        //         }));
-        //     }
-        // }, [input.preciocompra, input.ganancia]);
         
 
         const [images, setImages] = useState([]);
@@ -223,7 +203,7 @@ export const Agregar = () => {
             containers.push(
                 <div
                     key={i}
-                    className="flex flex-col w-[23%] mq980:w-[47%] h-[150px] border-2 border-rojo shadow-md rounded-md justify-center items-center cursor-pointer overflow-hidden"
+                    className="flex flex-col w-[23%] mq980:w-[47%] h-[150px] border-2 border-celesteoscuro shadow-md rounded-md justify-center items-center cursor-pointer overflow-hidden"
                     onClick={() => images[i] ? handleImageClick(images[i]) : document.getElementById(`fileInput${i}`).click()}
                 >
                     {images[i] ? (
@@ -234,8 +214,8 @@ export const Agregar = () => {
                         />
                     ) : (
                         <>
-                            <IoMdAddCircleOutline className="text-rojo text-[30px]" />
-                            <h2 className="font-semibold text-sm mt-1">Agregar fotos</h2>
+                            <IoMdAddCircleOutline className="text-celesteoscuro text-[30px]" />
+                            <h2 className="font-semibold text-sm mt-1 text-celesteoscuro">Agregar fotos</h2>
                         </>
                     )}
                     <input
@@ -326,16 +306,16 @@ const handleSubmit = async (e) => {
 };
 
     return (
-        <div className="w-[79%] mt-[74px] px-32 flex flex-col mq980:w-full mq980:px-6" >
+        <div className="w-[79%] mt-[74px] px-32 flex flex-col mq980:w-full mq980:px-6 font-molengo text-marron" >
             <h1 className="font-bold text-2xl mb-2 mt-4">Nuevo producto</h1>
             <form onSubmit={handleSubmit}>
-                <div className="border border-grismedio rounded-md p-4 shadow-md">
+                <div className="border border-marron rounded-md p-4 shadow-md">
                     <h1 className="font-semibold text-lg mb-2">Nombre y descripción</h1>
                         <div className="flex flex-row items-center justify-between">
                         <h2 className="text-sm my-2">Nombre</h2>
-                        <p className="text-rojo flex justify-center text-[14px]">{inputError.name.error}</p>
+                        <p className="text-celesteoscuro flex justify-center text-[14px]">{inputError.name.error}</p>
                         </div>
-                            <label className="border-grismedio border rounded-md py-1">
+                            <label className="border-marron border rounded-md py-1">
                                 <input className="text-sm focus:outline-none w-full px-2"
                                 name="name"
                                 value={input.name}   
@@ -345,10 +325,10 @@ const handleSubmit = async (e) => {
                             </label>
                             <div className="flex flex-row items-center justify-between">
                                 <h2 className="text-sm my-2">Descripción</h2>
-                                <p className="text-rojo flex justify-center text-[14px]">{inputError.descripcion.error}</p>
+                                <p className="text-celesteoscuro flex justify-center text-[14px]">{inputError.descripcion.error}</p>
                             </div>
                         
-                            <label className="border-grismedio border rounded-md py-3 h-auto block">
+                            <label className="border-marron border rounded-md py-3 h-auto block">
                                 <textarea className="text-sm focus:outline-none w-full px-2 h-24 resize-y overflow-hidden"
                                 rows="1"
                                 name="descripcion"
@@ -358,14 +338,14 @@ const handleSubmit = async (e) => {
                                 </textarea>
                             </label>
                 </div>
-                <div className="border border-grismedio rounded-md p-4 shadow-md my-4">
+                <div className="border border-marron rounded-md p-4 shadow-md my-4">
                     <h1 className="font-semibold text-lg mb-2">Identificador</h1>
                         <div className="flex flex-row justify-between">
                             <div className="flex flex-row">
                             <h2 className="text-sm my-2 mr-4">Id</h2>
-                                <label className="border-grismedio border rounded-md py-1 items-center flex w-[100px] px-1">#
+                                <label className="border-marron border rounded-md py-1 items-center flex w-[100px] px-1">#
                                     <input type="number" 
-                                            min="24000"
+                                            min="1"
                                             max=""
                                             step="1"
                                             className="text-sm focus:outline-none px-2 w-[80px]"
@@ -375,10 +355,10 @@ const handleSubmit = async (e) => {
                                     </input>
                                 </label>
                                 </div>
-                                <p className="text-rojo flex justify-center text-[14px]">{inputError.id.error}</p>
+                                <p className="text-celesteoscuro flex justify-center text-[14px]">{inputError.id.error}</p>
                         </div>
                 </div>
-                <div className="border border-grismedio rounded-md p-4 my-4 shadow-md">
+                <div className="border border-marron rounded-md p-4 my-4 shadow-md">
                     <h1 className="font-semibold text-lg mb-2">Fotos</h1>
                       <div className="flex flex-wrap justify-around gap-4">
                           {renderImageContainers()}
@@ -396,21 +376,20 @@ const handleSubmit = async (e) => {
                 <div className="fixed inset-0 bg-black bg-opacity-70 flex justify-center items-center " onClick={closeModal}>
                     <div className="mt-20 p-4 rounded-md flex flex-row justify-center items-center w-[50%] h-[90%] overflow-hidden" onClick={(e) => e.stopPropagation()}>
                         <img src={URL.createObjectURL(selectedImage)} className="h-max-[80%] w-[50%] object-cover" />
-                        <button className="absolute top-20 right-6 py-1 px-2 text-sm  bg-rojo text-white rounded-md" onClick={closeModal}>Cerrar</button>
+                        <button className="absolute top-20 right-6 py-1 px-2 text-sm  bg-celesteoscuro text-white rounded-md" onClick={closeModal}>Cerrar</button>
                     </div>
                 </div>
             )}
                 </div>
-                <div className="border border-grismedio rounded-md p-4 shadow-md">
+                <div className="border border-marron rounded-md p-4 shadow-md">
                     <div className="flex flex-row items-center justify-between">
                         <h1 className="font-semibold text-lg mb-2">Precio</h1>
-                        <p className="text-rojo flex justify-center text-[14px]">{inputError.preciocompra.error}</p>
-                        {/* <p className="text-rojo flex justify-center text-[14px]">{inputError.ganancia.error}</p> */}
+                        <p className="text-celesteoscuro flex justify-center text-[14px]">{inputError.preciocompra.error}</p>
                     </div>
                     <div className="flex flex-row justify-between mq980:flex-col mq980:justify-start">
                         <div className="flex flex-col">
                                 <h2 className="text-sm my-2">Precio de compra</h2>
-                                <label className="border-grismedio border rounded-md px-2 py-1 text-sm mq980:w-[175px]">$
+                                <label className="border-marron border rounded-md px-2 py-1 text-sm mq980:w-[175px]">$
                                     <input className="text-sm focus:outline-none w-[100px] ml-1"
                                     type="number"
                                     min="1"
@@ -422,33 +401,25 @@ const handleSubmit = async (e) => {
                                     </input>ARS
                                 </label>
                         </div>
-                            {/* <div  className="flex flex-col">
-                        <h2 className="text-sm my-2">Ganancia</h2>
-                            <label className="border-grismedio border rounded-md px-2 py-1 text-sm">
-                                <input type="number" 
-                                        className="w-[60px] text-sm focus:outline-none"
-                                        min="1"
-                                        max="999"
-                                        step="0.5"
-                                        name="ganancia"
-                                        value={input.ganancia}   
-                                        onChange={handleChange}
-                                ></input>
-                            % </label>
-                            </div> */}
+
                                 <div  className="flex flex-col">
                                 <h2 className="text-sm my-2">Precio de venta</h2>
-                                <label className="border-grismedio border rounded-md px-2 py-1 text-sm  mq980:w-[175px]">$
+                                <label className="border-marron border rounded-md px-2 py-1 text-sm  mq980:w-[175px]">$
                                     <input className="text-sm focus:outline-none ml-1 w-[100px]"
-                                            type="text"
+                                            type="number"
                                             value={input.precioventa} 
-                                            readOnly>
+                                            onChange={handleChange}
+                                            min="1"
+                                            max="1000000"
+                                            step="1"
+                                            name="precioventa"
+                                            >
                                     </input>ARS
                                 </label>
                                 </div>
                                 <div  className="flex flex-col">
                                     <h2 className="text-sm my-2">Precio promocional</h2>
-                                        <label className="border-grismedio border rounded-md px-2 py-1 text-sm  mq980:w-[175px]">$
+                                        <label className="border-marron border rounded-md px-2 py-1 text-sm  mq980:w-[175px]">$
                                             <input className="text-sm focus:outline-none ml-1 w-[100px]"
                                             type="number"
                                             min="1"
@@ -462,10 +433,10 @@ const handleSubmit = async (e) => {
                                 </div>
                             </div>
                 </div>
-                <div className="border border-grismedio rounded-md p-4 shadow-md my-4 ">
+                <div className="border border-marron rounded-md p-4 shadow-md my-4 ">
                     <div className="flex flex-row justify-between">
                     <h1 className="font-semibold text-lg mb-2">Stock</h1>
-                    <p className="text-rojo flex justify-center text-[14px]">{inputError.stock.error}</p>
+                    <p className="text-celesteoscuro flex justify-center text-[14px]">{inputError.stock.error}</p>
                     </div>
                         <div className="flex flex-row">
                             <input type="checkbox" 
@@ -478,7 +449,7 @@ const handleSubmit = async (e) => {
                             <h2 className="text-sm my-2 ml-2">Infinito</h2>
                         </div>
                         <h2 className="text-sm my-2">Limitado</h2>
-                            <label className={`border-grismedio border rounded-md px-2 py-1 ${input.stock.infinito ? 'bg-gray-200 pointer-events-none' : ''}`}>
+                            <label className={`border-marron border rounded-md px-2 py-1 ${input.stock.infinito ? 'bg-marron60 pointer-events-none' : ''}`}>
                                 <input className="text-sm focus:outline-none"
                                         name="limitado"
                                         value={input.stock.infinito ? '' : input.stock.limitado}
@@ -491,7 +462,7 @@ const handleSubmit = async (e) => {
                                         </input>
                             </label>
                 </div>
-                <div className="border border-grismedio rounded-md p-4 shadow-md my-4 ">
+                <div className="border border-marron rounded-md p-4 shadow-md my-4 ">
                     <h1 className="font-semibold text-lg mb-2">Categorias y subcategorias</h1>
                     <div className="flex flex-row justify-between">
                         <div className="flex flex-row">
@@ -510,7 +481,7 @@ const handleSubmit = async (e) => {
                             ))}
                         </select>
                         </div>
-                          <p className="text-rojo flex justify-center text-[14px]">{inputError.categoria.error}</p>
+                          <p className="text-celesteoscuro flex justify-center text-[14px]">{inputError.categoria.error}</p>
                         </div>
                         <div className="flex flex-row">
                           <h2 className="text-sm my-2 mr-2">Subcategorías</h2>
@@ -529,7 +500,7 @@ const handleSubmit = async (e) => {
                         </select>
                         </div>  
                 </div>
-                <div className="border border-grismedio rounded-md p-4 shadow-md my-4 ">
+                <div className="border border-marron rounded-md p-4 shadow-md my-4 ">
                     <h1 className="font-semibold text-lg mb-2">Variantes</h1>
                        <div className="flex flex-row items-center">
                           <label className="text-sm mr-2">Colores:</label>
@@ -542,7 +513,7 @@ const handleSubmit = async (e) => {
                         </div>
                 </div>
                 <div className="flex justify-end">
-            <button className="bg-rojo text-white rounded-md text-sm py-1 px-2 mb-6">Crear producto</button>
+            <button className="bg-celesteoscuro text-white rounded-md text-sm py-1 px-2 mb-6">Crear producto</button>
             </div>
             </form>
             <ToastContainer

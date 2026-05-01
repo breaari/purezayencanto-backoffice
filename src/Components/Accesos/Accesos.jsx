@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { MdOutlineArticle } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
 import { BiCategory } from "react-icons/bi";
-import { AccesosMovil } from "./AccesosMovil";
+import { MdOutlineDiscount } from "react-icons/md";
 
 export const Accesos = () => {
 
@@ -26,11 +26,11 @@ export const Accesos = () => {
 
     return (
      
-        <div className="flex px-2 mt-[74px] w-[21%] min-h-screen mq980:w-[50%] bg-gray-100 mq980:hidden">
+        <div className="flex px-2 mt-[74px] w-[21%] min-h-screen mq980:w-[50%] bg-fondo mq980:hidden font-molengo text-marron">
             <div className="p-6">
             <div>
-                    <button className="font-semibold italic my-1"
-                        onClick={() => handleToggleSection('ventas')}>VENTAS
+                    <button className="font-semibold text-2xl my-1"
+                        onClick={() => handleToggleSection('ventas')}>Ventas
                     </button>
                         {visibleSections.has('ventas') && (
                             <div> 
@@ -42,12 +42,16 @@ export const Accesos = () => {
                                 <MdOutlineArticle />
                                 <button className="italic ml-2" onClick={() => goTo('/admin/listadecarritos')}>Lista de carritos</button>
                             </div>
+                            <div className="flex flex-row items-center ml-4 px-2 py-1 rounded-md hover:bg-gray-100">
+                                <MdOutlineDiscount />
+                                <button className="italic ml-2" onClick={() => goTo('/admin/descuentos')}>Descuentos</button>
+                            </div>
                             </div>
                         )}
                 </div>
                 <div>
-                    <button className="font-semibold italic my-1"
-                            onClick={() => handleToggleSection('productos')}>PRODUCTOS
+                    <button className="font-semibold text-2xl my-1"
+                            onClick={() => handleToggleSection('productos')}>Productos
                     </button>
                         { visibleSections.has('productos') && (
                             <div>
@@ -63,8 +67,8 @@ export const Accesos = () => {
                         )}
                 </div>
                 <div>
-                    <button className="font-semibold italic my-1"
-                        onClick={() => handleToggleSection('usuarios')}>USUARIOS
+                    <button className="font-semibold text-2xl my-1"
+                        onClick={() => handleToggleSection('usuarios')}>Usuarios
                     </button>
                         {visibleSections.has('usuarios') && (
                             <div className="flex flex-row items-center ml-4 px-2 py-1 rounded-md hover:bg-gray-100">

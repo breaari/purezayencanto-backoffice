@@ -22,6 +22,9 @@ import { Listadecarritos } from './Components/Lista/Listadecarritos';
 import { Listadepedidos } from './Components/Lista/Listadepedidos';
 import { VerPedido } from './Components/Editar/verPedido';
 import { AgregarPedido } from './Components/Agregar/agregarPedido';
+import { Listadedescuentos } from './Components/Lista/Listadedescuentos';
+import { AgregarDescuentos } from './Components/Agregar/AgregarDescuento';
+import { EditarDescuento } from './Components/Editar/editarDescuentos';
 
 function App() {
   const dispatch = useDispatch();
@@ -44,7 +47,7 @@ function App() {
   if (isLoading) {
     return (
     <div className='flex justify-center items-center h-screen'>
-      <box-icon name='loader-circle' animation='spin' color='#C41111' size="70px"></box-icon>
+      <box-icon name='loader-circle' animation='spin' color='#049BA9' size="70px"></box-icon>
     </div>
     )
   }
@@ -79,6 +82,10 @@ function App() {
           <Route path='listadepedidos' element={<Listadepedidos/>}/>
           <Route path='listadepedidos/:id' element={<VerPedido/>}/>
           <Route path='listadepedidos/agregarpedido' element = {<AgregarPedido></AgregarPedido>} />
+
+          <Route path='descuentos' element={<Listadedescuentos/>}/>
+          <Route path='descuentos/agregardescuento' element={<AgregarDescuentos/>}/>
+          <Route path='descuentos/editardescuento/:id' element={<EditarDescuento/>} />
         </Route>
         <Route path="/acceso-denegado" element={<AccesoDenegado />} /> 
       </Routes>

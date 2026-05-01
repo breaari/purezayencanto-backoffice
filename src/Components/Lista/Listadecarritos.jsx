@@ -131,7 +131,7 @@ export const Listadecarritos = () => {
     };
     
     return (
-        <div className="w-[79%] mt-20 mq980:w-full">
+        <div className="w-[79%] mt-20 mq980:w-full text-marron font-molengo">
         <div className="w-full h-full p-6">
             <h1 className="font-bold text-2xl">Carritos pendientes</h1>
             <div className="w-full flex flex-row font-semibold text-lg mt-6">
@@ -158,12 +158,12 @@ export const Listadecarritos = () => {
                                     </div>
                                 )}
                                 <div className="flex flex-row justify-start w-[20%]">
-                                    <button className="bg-rojo text-white p-1 rounded mr-4"
+                                    <button className="bg-celesteoscuro text-white p-1 rounded mr-4"
                                         onClick={() => eliminarCarritoHandler(carrito.id)}
                                     >
                                         <RiDeleteBin6Fill className="text-[18px]" />
                                     </button>
-                                    <button className="bg-gray-400 text-white p-1 rounded"
+                                    <button className="bg-marron text-white p-1 rounded"
                                         onClick={() => toggleDetallesVisibles(carrito.id)}
                                     >
                                         {detallesVisibles[carrito.id] ? (
@@ -189,7 +189,7 @@ export const Listadecarritos = () => {
                                                             <div className="w-[10%]"></div>
                                                            <div className="w-[10%] mq980:w-[20%]"> 
                                                                 <img 
-                                                                    src={`https://back.paravosdistribuidora.com.ar/${producto.imagen.split(',')[0]}`} 
+                                                                    src={`https://back.purezayencanto.com.ar/${producto.imagen.split(',')[0]}`} 
                                                                     alt={producto.name} 
                                                                     className="w-16 h-16 object-cover shadow-md"
                                                                 />
@@ -210,7 +210,7 @@ export const Listadecarritos = () => {
                 </div>
             ) : (
                 <div className='flex justify-center items-center h-[350px]'>
-                    <box-icon name='loader-circle' animation='spin' color='#C41111' size="70px"></box-icon>
+                    <box-icon name='loader-circle' animation='spin' color='#049BA9' size="70px"></box-icon>
                 </div>
             )}
         </div>

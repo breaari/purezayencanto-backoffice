@@ -5,11 +5,17 @@ export default {
     extend: {
       fontFamily: {
         'sans': ['Roboto', 'sans-serif'],
+        'charm': ['Charm', 'cursive'],
+        'molengo': ['Molengo', 'sans-serif'],
       },
       colors: {
-        rojo: '#C41111', 
+        fondo: '#f4ffeb', 
+        celeste: '#9ad0d0',
+        marron: '#be8067',
         gris: '#4a5568', 
-        grismedio: '#9CA3AF'
+        marronoscuro: '#572300',
+        marron60: 'rgba(190, 128, 103, 0.6)',
+        celesteoscuro: '#049BA9'
      
       }
     },

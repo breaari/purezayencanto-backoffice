@@ -131,11 +131,11 @@ export const Register = () => {
       };
 
     return (
-        <div className="flex h-screen justify-center">
+        <div className="flex h-screen justify-center text-marron font-molengo">
         <form className=" flex flex-col justify-center w-[400px]" onSubmit={handleSubmit}>
             <h1 className="font-bold italic text-2xl flex justify-center ">REGISTRATE</h1>
                 <div className="flex justify-center m-2">
-                    <label className="flex flex-row justify-between items-center w-[300px] border-b-2 border-black px-2">
+                    <label className="flex flex-row justify-between items-center w-[300px] border-b-2 border-marron px-2">
                         <RiUser3Line className="text-[30px] flex justify-center" />
                             <input 
                                 value={input.usuario}  
@@ -146,9 +146,9 @@ export const Register = () => {
                             </input>    
                     </label> 
                 </div>
-                <p className="text-rojo flex justify-center text-[14px]">{inputError.usuario.error}</p>
+                <p className="text-celesteoscuro flex justify-center text-[14px]">{inputError.usuario.error}</p>
                 <div className="flex justify-center m-2">
-                    <label className="flex flex-row justify-between items-center w-[300px] border-b-2 border-black px-2">
+                    <label className="flex flex-row justify-between items-center w-[300px] border-b-2 border-marron px-2">
                         <HiOutlineMail className="text-[30px] flex justify-center" />
                             <input 
                                 value={input.email}  
@@ -159,9 +159,9 @@ export const Register = () => {
                             </input>    
                     </label> 
                 </div>
-                <p className="text-rojo flex justify-center text-[14px]">{inputError.email.error}</p>
+                <p className="text-celesteoscuro flex justify-center text-[14px]">{inputError.email.error}</p>
                 <div className="flex justify-center m-2">
-                    <label className="flex flex-row justify-between items-center w-[300px] border-b-2 border-black px-2">
+                    <label className="flex flex-row justify-between items-center w-[300px] border-b-2 border-marron px-2">
                         <RiLockPasswordLine className="text-[30px] flex justify-center" />
                         <input
                             value={input.password}  
@@ -176,9 +176,9 @@ export const Register = () => {
                         </a> 
                     </label> 
                 </div>
-                <p className="text-rojo flex justify-center text-[14px]">{inputError.password.error}</p>
+                <p className="text-celesteoscuro flex justify-center text-[14px]">{inputError.password.error}</p>
                 <div className="flex justify-center m-2">
-                    <label className="flex flex-row justify-between items-center w-[300px] border-b-2 border-black px-2">
+                    <label className="flex flex-row justify-between items-center w-[300px] border-b-2 border-marron px-2">
                         <RiLockPasswordFill className="text-[30px] flex justify-center" />
                         <input
                             value={input.passwordConfirm}  
@@ -193,14 +193,14 @@ export const Register = () => {
                         </a> 
                     </label> 
                 </div>
-                <p className="text-rojo flex justify-center text-[14px] mb-2">{inputError.passwordConfirm.error}</p>
+                <p className="text-celesteoscuro flex justify-center text-[14px] mb-2">{inputError.passwordConfirm.error}</p>
                 <div className="flex ml-16">
                 <label className="flex">El usuario es administrador?
                     <input className="ml-2"type="checkbox" name="tipo" checked={input.tipo === "administrador"} onChange={handleCheckboxChange} />
                 </label>
                 </div>
                 <div className="flex flex-col justify-center items-center my-2">
-                <button className="bg-black text-white px-6 py-2 rounded-[2px] mt-2 w-[200px] flex justify-center">
+                <button className="bg-marron text-white px-6 py-2 rounded-[2px] mt-2 w-[200px] flex justify-center">
                     Registrarme
                 </button>
                 </div>   

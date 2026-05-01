@@ -112,24 +112,24 @@ export const Login = () => {
       };
 
     return (
-        <div className="flex flex-col justify-center items-center w-full">
-        <h1 className="absolute left-6 top-6 font-bold italic text-2xl">PANEL ADMINISTRADOR</h1>
+        <div className="flex flex-col justify-center items-center w-full font-molengo text-marron">
+        <h1 className="absolute left-6 top-6 font-bold italic text-3xl">Panel administrador</h1>
         <form className="mt-36 mb-16 flex flex-col justify-center w-[400px]" onSubmit={handleSubmit}>
           {isLoading && <div className="overlay">Cargando...</div>}
-            <h1 className="font-bold italic text-2xl flex justify-center ">INICIÁ SESIÓN</h1>
+            <h1 className="font-bold italic text-3xl flex justify-center ">Iniciá sesión</h1>
                 <div className="flex justify-center m-2">
-                    <label className="flex flex-row justify-between items-center w-[300px] border-b-2 border-black px-2">
+                    <label className="flex flex-row justify-between items-center w-[300px] border-b-2 border-marron px-2">
                         <HiOutlineMail className="text-[30px] flex justify-center" />
                         <input placeholder="Email"
                                 name="email"
                                value={input.email}   
                                onChange={handleChange}
-                               className="px-4 py-2 flex justify-center text-xl w-[250px] focus:outline-none">
+                               className="px-4 py-2 flex justify-center  text-marron text-2xl w-[250px] focus:outline-none">
                         </input>    
                     </label> 
                 </div>
                 <div className="flex justify-center m-2">
-                    <label className="flex flex-row justify-between items-center w-[300px] border-b-2 border-black px-2">
+                    <label className="flex flex-row justify-between items-center w-[300px] border-b-2 border-marron px-2">
                         <RiLockPasswordLine className="text-[30px] flex justify-center" />
                         <input 
                             type={showPassword ? 'text' : 'password'}
@@ -137,7 +137,7 @@ export const Login = () => {
                             value={input.password}   
                             onChange={handleChange}
                             placeholder="Contraseña" 
-                            className="px-4 py-2 flex justify-center text-xl w-[235px] focus:outline-none">
+                            className="px-4 py-2 flex justify-center text-marron text-2xl w-[235px] focus:outline-none">
                         </input> 
                         <a onClick={handleShowPassword}>
                             {showPassword ? <PiEyeBold className="text-[20px]" /> : <PiEyeClosedBold className="text-[20px]" />}
@@ -146,14 +146,14 @@ export const Login = () => {
                 </div>
                 <p className="flex justify-end mr-12 text-[14px] hover:underline my-2">Olvidé mi contraseña</p>
                 <div className="flex justify-center my-2">
-                <button className="bg-black text-white px-6 py-2 rounded-[2px] w-[200px] flex justify-center">
+                <button className="bg-marron text-white px-6 py-2 rounded-[2px] w-[200px] flex justify-center">
                     Iniciar sesión
                 </button>
                
                 </div>
                 <div className="flex flex-col justify-center my-2">
-                <p className="text-rojo flex justify-center text-[14px]">{inputError.email.error}</p>
-                <p className="text-rojo flex justify-center text-[14px]">{inputError.password.error}</p>
+                <p className="text-celesteoscuro flex justify-center text-[14px]">{inputError.email.error}</p>
+                <p className="text-celesteoscuro flex justify-center text-[14px]">{inputError.password.error}</p>
                 </div>
                 <ToastContainer
                   position="top-right"

@@ -91,11 +91,11 @@ const handleDeleteSubcategoria = async (id) => {
 };
 
     return (
-        <div className="w-[79%] mt-20 mq980:w-full"> 
+        <div className="w-[79%] mt-20 mq980:w-full font-molengo text-marron"> 
             <div className=" w-full h-full p-6 flex flex-col">
                 <div className="flex flex-row bg-white justify-between">
                     <h1 className="font-bold text-2xl">Categorias</h1>
-                        <div className="flex flex-row bg-rojo text-white text-[14px] items-center font-semibold px-2 py-1 rounded-md">
+                        <div className="flex flex-row bg-celesteoscuro text-white text-[14px] items-center font-semibold px-2 py-1 rounded-md">
                             <IoMdAddCircleOutline />
                             <button className="ml-1" onClick={() => goTo('/admin/categorias/agregarcategorias')}>Agregar categorias</button>
                         </div>
@@ -104,17 +104,17 @@ const handleDeleteSubcategoria = async (id) => {
                 {categorias.map((categoria) => (
                         <div key={categoria.id} className="mb-2">
                           
-                            <div className="flex flex-row justify-between items-center cursor-pointer p-2 border border-grismedio shadow-md rounded-md font-bold text-xl" onClick={() => handleCategoryClick(categoria.id)}>
+                            <div className="flex flex-row justify-between items-center cursor-pointer p-2 border border-marron shadow-md rounded-md font-bold text-xl" onClick={() => handleCategoryClick(categoria.id)}>
                                 <div className="flex flex-row items-center">
                                 <RxDragHandleDots2 className="mr-1"/>
                                 {categoria.nombre}
                                 </div>
                                 <div>
-                              <button className="bg-grismedio text-white p-1 rounded mr-2" 
+                              <button className="bg-marron text-white p-1 rounded mr-2" 
                                   onClick={() => goTo(`/admin/categorias/editarcategoria/${categoria.id}`)}>
                                   <FaRegEdit className="text-[18px]" />
                               </button>
-                              <button className="bg-rojo text-white p-1 rounded"
+                              <button className="bg-celesteoscuro text-white p-1 rounded"
                                   onClick={() => handleDelete(categoria.id)}>
                                   <RiDeleteBin6Fill className="text-[18px]"/>
                               </button>
@@ -127,18 +127,18 @@ const handleDeleteSubcategoria = async (id) => {
                     subcategoriasHandle(categoria.id).map((nombreSubcategoria, index) => (
                       <div
                         key={index}
-                        className="flex flex-row justify-between items-center cursor-pointer p-2 border border-grismedio shadow-md rounded-md font-bold text-lg my-2"
+                        className="flex flex-row justify-between items-center cursor-pointer p-2 border border-marron shadow-md rounded-md font-bold text-lg my-2"
                       >
                        <div className="flex flex-row items-center"> 
                         <RxDragHandleDots2 className="mr-1" />
                         {nombreSubcategoria.nombre}
                         </div>
                         <div className="flex flex-row">
-                              <button className="bg-grismedio text-white p-1 rounded mr-2" 
+                              <button className="bg-marron text-white p-1 rounded mr-2" 
                                   onClick={() => goTo(`/admin/categorias/editarsubcategoria/${nombreSubcategoria.id}`)}>
                                   <FaRegEdit className="text-[18px]" />
                               </button>
-                              <button className="bg-rojo text-white p-1 rounded"
+                              <button className="bg-celesteoscuro text-white p-1 rounded"
                                   onClick={() => handleDeleteSubcategoria(nombreSubcategoria.id)}>
                                   <RiDeleteBin6Fill className="text-[18px]"/>
                               </button>

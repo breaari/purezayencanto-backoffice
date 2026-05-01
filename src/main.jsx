@@ -8,7 +8,7 @@ import axios from 'axios'
 
 
 // axios.defaults.baseURL = 'http://localhost:3000'
-axios.defaults.baseURL = 'https://back.paravosdistribuidora.com.ar'
+axios.defaults.baseURL = 'https://back.purezayencanto.com.ar'
 
 const root = createRoot(document.getElementById('root'));
 
